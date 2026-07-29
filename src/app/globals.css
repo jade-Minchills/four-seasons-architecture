@@ -1,26 +1,67 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --white: #ffffff;
+  --off-white: #f9f9f9;
+  --stone: #eeeeee;
+  --stone-dark: #c4c7c7;
+  --warm-grey: #444748;
+  --charcoal: #111111;
+  --black: #1a1c1c;
+  --border: #c4c7c7;
+  --accent: #111111;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-white: var(--white);
+  --color-off-white: var(--off-white);
+  --color-stone: var(--stone);
+  --color-stone-dark: var(--stone-dark);
+  --color-warm-grey: var(--warm-grey);
+  --color-charcoal: var(--charcoal);
+  --color-black: var(--black);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --font-display: var(--font-heading);
+  --font-sans: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--off-white);
+  color: var(--charcoal);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: var(--charcoal);
+  color: var(--off-white);
+}
+
+/* Ties any-source placeholder photography to the site's monochrome charcoal/stone
+   palette so imagery reads as one system until real photography replaces it. */
+.duotone {
+  filter: grayscale(1) contrast(1.08) brightness(0.98);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
